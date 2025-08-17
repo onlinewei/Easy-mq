@@ -1,0 +1,3 @@
+# QuickMQ Spring Boot Starter Auto Configuration
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.wei.springbootstarterquickmq.autoconfigure.QuickMQAutoConfiguration 

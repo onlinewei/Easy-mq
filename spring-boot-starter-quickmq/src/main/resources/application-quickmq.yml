@@ -1,0 +1,137 @@
+# QuickMQ 配置示例
+quickmq:
+  enabled: true
+  type: rabbitmq  # 支持：rabbitmq, kafka, rocketmq, activemq, pulsar
+  application-name: "quickmq-demo"
+  instance-id: "${random.uuid}"
+  
+  # 连接池配置
+  connection-pool:
+    min-connections: 2
+    max-connections: 10
+    connection-timeout: 30000
+    idle-timeout: 60000
+    max-lifetime: 300000
+  
+  # 重试配置
+  retry:
+    max-attempts: 3
+    initial-delay: 1000
+    multiplier: 2.0
+    max-delay: 60000
+    exponential-backoff: true
+    strategy: "EXPONENTIAL"
+  
+  # 批量配置
+  batch:
+    size: 100
+    timeout: 1000
+    enabled: false
+    strategy: "SIZE"
+  
+  # 安全配置
+  security:
+    ssl-enabled: false
+    ssl-protocol: "TLSv1.2"
+    authentication-enabled: false
+    encryption-enabled: false
+  
+  # 监控配置
+  monitoring:
+    jmx-enabled: false
+    web-enabled: false
+    prometheus-enabled: false
+    grafana-enabled: false
+  
+  # RabbitMQ 配置
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    virtual-host: "/"
+    username: "guest"
+    password: "guest"
+    connection-timeout: 30000
+    channel-rpc-timeout: 10000
+    publisher-confirms: true
+    publisher-returns: true
+    consumer-ack: true
+    prefetch-count: 1
+    dead-letter-enabled: false
+    dead-letter-exchange: "dlx"
+    dead-letter-routing-key: "dlq"
+    delay-enabled: false
+    delay-exchange: "delay"
+    priority-enabled: false
+    max-priority: 10
+  
+  # Kafka 配置
+  kafka:
+    bootstrap-servers: "localhost:9092"
+    client-id: "quickmq-kafka-client"
+    group-id: "quickmq-kafka-group"
+    enable-auto-commit: false
+    auto-commit-interval: 1000
+    session-timeout: 30000
+    heartbeat-interval: 3000
+    partition-assignment-strategy: "org.apache.kafka.clients.consumer.RangeAssignor"
+    enable-idempotence: true
+    acks: "all"
+    retries: 3
+    batch-size: 16384
+    buffer-memory: 33554432
+    compression-type: "snappy"
+    enable-transactions: false
+    transaction-timeout: 60000
+  
+  # RocketMQ 配置
+  rocketmq:
+    name-server: "localhost:9876"
+    producer-group: "quickmq-producer-group"
+    consumer-group: "quickmq-consumer-group"
+    instance-name: "quickmq-instance"
+    vip-channel-enabled: false
+    message-trace-enabled: false
+    message-trace-store-enabled: false
+    message-trace-store-path: "/tmp/rocketmq/trace"
+    message-trace-sampling-enabled: false
+    message-trace-sampling-rate: 0.1
+    message-trace-async-store-enabled: true
+    message-trace-async-store-thread-num: 2
+    message-trace-async-store-queue-enabled: true
+    message-trace-async-store-queue-size: 10000
+  
+  # ActiveMQ 配置
+  activemq:
+    broker-url: "tcp://localhost:61616"
+    username: "admin"
+    password: "admin"
+    client-id: "quickmq-activemq-client"
+    persistent: true
+    transacted: false
+    acknowledge-mode: "AUTO_ACKNOWLEDGE"
+    async-send: false
+    async-consume: false
+    message-priority-enabled: false
+    message-expiration-enabled: true
+    message-expiration: 0
+  
+  # Pulsar 配置
+  pulsar:
+    service-url: "pulsar://localhost:6650"
+    admin-url: "http://localhost:8080"
+    tenant: "public"
+    namespace: "default"
+    authentication-enabled: false
+    tls-enabled: false
+    key-store-enabled: false
+    trust-store-enabled: false
+
+# 日志配置
+logging:
+  level:
+    com.wei.springbootstarterquickmq: DEBUG
+    org.springframework.amqp: INFO
+    org.apache.kafka: INFO
+    org.apache.rocketmq: INFO
+    org.apache.activemq: INFO
+    org.apache.pulsar: INFO 
