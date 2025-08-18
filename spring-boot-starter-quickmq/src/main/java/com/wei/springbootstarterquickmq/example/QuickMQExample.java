@@ -4,7 +4,7 @@ import com.wei.springbootstarterquickmq.annotation.QuickMQListener;
 import com.wei.springbootstarterquickmq.core.QuickMQTemplate;
 import com.wei.springbootstarterquickmq.listener.MessageListener;
 import com.wei.springbootstarterquickmq.model.Message;
-import com.wei.springbootstarterquickmq.model.MessageProcessResult;
+import com.wei.springbootstarterquickmq.listener.MessageProcessResult;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;

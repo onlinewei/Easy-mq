@@ -65,6 +65,11 @@ public class Message implements Serializable {
     private Map<String, String> tags;
     
     /**
+     * 消息属性
+     */
+    private Map<String, Object> properties;
+    
+    /**
      * 优先级
      */
     private Integer priority;
@@ -73,6 +78,20 @@ public class Message implements Serializable {
      * 延迟时间（毫秒）
      */
     private Long delayMillis;
+    
+    /**
+     * 获取延迟时间
+     */
+    public Long getDelayTime() {
+        return delayMillis;
+    }
+    
+    /**
+     * 设置延迟时间
+     */
+    public void setDelayTime(Long delayTime) {
+        this.delayMillis = delayTime;
+    }
     
     /**
      * 过期时间

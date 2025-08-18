@@ -2,11 +2,7 @@ package com.wei.springbootstarterquickmq.factory;
 
 import com.wei.springbootstarterquickmq.config.QuickMQProperties;
 import com.wei.springbootstarterquickmq.core.QuickMQTemplate;
-import com.wei.springbootstarterquickmq.impl.RabbitMQTemplate;
-import com.wei.springbootstarterquickmq.impl.KafkaTemplate;
-import com.wei.springbootstarterquickmq.impl.RocketMQTemplate;
-import com.wei.springbootstarterquickmq.impl.ActiveMQTemplate;
-import com.wei.springbootstarterquickmq.impl.PulsarTemplate;
+import com.wei.springbootstarterquickmq.impl.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -77,7 +73,7 @@ public class QuickMQTemplateFactory {
     private QuickMQTemplate createKafkaTemplate() {
         log.info("创建Kafka模板");
         try {
-            return new KafkaTemplate(properties.getKafka());
+            return new KafkaTemplateImpl(properties.getKafka());
         } catch (Exception e) {
             log.error("创建Kafka模板失败", e);
             throw new RuntimeException("创建Kafka模板失败", e);

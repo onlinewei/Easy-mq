@@ -179,4 +179,25 @@ public class MessageResult implements Serializable {
                 .sendTime(LocalDateTime.now())
                 .build();
     }
+    
+    /**
+     * 检查是否成功
+     */
+    public boolean isSuccess() {
+        return success != null && success;
+    }
+    
+    /**
+     * 检查是否失败
+     */
+    public boolean isFailure() {
+        return !isSuccess();
+    }
+    
+    /**
+     * 获取错误信息
+     */
+    public String getErrorMessage() {
+        return errorDetail != null ? errorDetail : message;
+    }
 } 

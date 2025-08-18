@@ -209,6 +209,13 @@ public class QuickMQProperties {
         private String delayExchange = "delay";
         private boolean priorityEnabled = false;
         private int maxPriority = 10;
+        
+        // 连接池配置
+        private long channelCheckoutTimeout = 0L;
+        private long requestedHeartBeat = 60L;
+        private int requestedChannelMax = 0;
+        private int connectionLimit = 0;
+        private int channelLimit = 0;
     }
     
     /**
@@ -232,6 +239,14 @@ public class QuickMQProperties {
         private String compressionType = "snappy";
         private boolean enableTransactions = false;
         private long transactionTimeout = 60000L;
+        
+        // 消费者配置
+        private String autoOffsetReset = "earliest";
+        private long autoCommitIntervalMs = 1000L;
+        private long sessionTimeoutMs = 30000L;
+        private int maxPollRecords = 500;
+        private long maxPollIntervalMs = 300000L;
+        private long pollTimeoutMs = 1000L;
     }
     
     /**
@@ -253,6 +268,24 @@ public class QuickMQProperties {
         private int messageTraceAsyncStoreThreadNum = 2;
         private boolean messageTraceAsyncStoreQueueEnabled = true;
         private int messageTraceAsyncStoreQueueSize = 10000;
+        
+        // 消费者配置
+        private String consumerInstanceName;
+        private int consumeTimeout = 15;
+        private int pullBatchSize = 32;
+        private long pullInterval = 0L;
+        private int maxReconsumeTimes = 16;
+        private long suspendCurrentQueueTimeMillis = 1000L;
+        
+        // 生产者配置
+        private String producerInstanceName;
+        private int retryTimesWhenSendFailed = 2;
+        private int retryTimesWhenSendAsyncFailed = 2;
+        private int compressMsgBodyOverHowmuch = 4096;
+        private int maxMessageSize = 4194304;
+        private int sendMsgTimeout = 3000;
+        private boolean enableTransactions = false; // 是否启用事务
+        private Object transactionListener; // 事务监听器
     }
     
     /**
@@ -272,6 +305,31 @@ public class QuickMQProperties {
         private boolean messagePriorityEnabled = false;
         private boolean messageExpirationEnabled = true;
         private long messageExpiration = 0L;
+        
+        // 连接池配置
+        private int maxConnections = 10;
+        private int maximumActiveSessionPerConnection = 100;
+        
+        // 消息配置
+        private int deliveryMode = 2; // PERSISTENT
+        private int priority = 4;
+        private long timeToLive = 0L;
+        
+        // 重试配置
+        private long initialRedeliveryDelay = 1000L;
+        private long redeliveryDelay = 1000L;
+        private int maximumRedeliveries = 6;
+        private double backOffMultiplier = 5.0;
+        private long maximumRedeliveryDelay = 60000L;
+        private boolean useExponentialBackOff = true;
+        
+        // 连接配置
+        private boolean useAsyncSend = false;
+        private boolean alwaysSessionAsync = false;
+        private boolean useCompression = false;
+        private boolean dispatchAsync = false;
+        private boolean optimizeAcknowledge = false;
+        private boolean optimizedMessageDispatch = false;
     }
     
     /**
@@ -298,5 +356,32 @@ public class QuickMQProperties {
         private String trustStoreType = "JKS";
         private String trustStorePath;
         private String trustStorePassword;
+        
+        // 客户端配置
+        private long connectionTimeoutMs = 10000L;
+        private long operationTimeoutMs = 30000L;
+        private long keepAliveIntervalMs = 30000L;
+        private int maxLookupRequest = 50000;
+        private String tlsKeyFilePath;
+        private String tlsCertificateFilePath;
+        private String authPluginClassName;
+        private String authParameters;
+        
+        // 生产者配置
+        private String producerName;
+        private long sendTimeoutMs = 30000L;
+        private int maxPendingMessages = 1000;
+        private long batchingMaxPublishDelayMs = 10L;
+        private int batchingMaxMessages = 1000;
+        private String compressionType;
+        private boolean blockIfQueueFull = true;
+        private boolean enableBatching = true;
+        
+        // 消费者配置
+        private int receiverQueueSize = 1000;
+        private long ackTimeoutMs = 0L;
+        private int maxRedeliverCount = 3;
+        private String deadLetterTopic;
+        private boolean enableRetry = true;
     }
 } 
