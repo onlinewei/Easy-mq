@@ -1,181 +1,327 @@
 # QuickMQ - 统一消息队列接口
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Java](https://img.shields.io/badge/Java-17+-orange.svg)](https://openjdk.java.net/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2+-green.svg)](https://spring.io/projects/spring-boot)
-[![Maven](https://img.shields.io/badge/Maven-3.6+-red.svg)](https://maven.apache.org/)
+QuickMQ 是一个基于 Spring Boot 的统一消息队列 Starter，用同一套 API 与注解即可在 RabbitMQ、Kafka、RocketMQ、ActiveMQ、Pulsar 之间切换，开箱即用，降低接入与迁移成本。只需阅读本文件即可完成集成与使用。
 
-## 🎯 项目简介
-
-QuickMQ 是一个开源的 Spring Boot Starter 项目，旨在解决企业级应用中消息队列使用复杂、切换困难的问题。它提供统一的消息队列接口，支持多种 MQ 实现，让您使用同样的代码和注解，不管底层使用哪种 MQ 都能开箱即用。
-
-## ✨ 核心特性
-
-- 🚀 **统一接口**：提供统一的 API 接口，支持多种 MQ 实现
-- 🔧 **开箱即用**：Spring Boot 自动配置，零配置启动
-- 📝 **注解驱动**：使用 `@QuickMQListener` 注解轻松创建消息监听器
-- 🔄 **多种 MQ 支持**：支持 RabbitMQ、Kafka、RocketMQ、ActiveMQ、Pulsar
-- ⚡ **高性能**：支持批量发送、异步处理、连接池等优化
-- 🛡️ **企业级特性**：支持消息重试、死信队列、延迟队列、优先级队列
-- 📊 **监控集成**：内置监控指标和健康检查
-- 🔒 **安全支持**：支持 SSL/TLS、认证、加密等安全特性
-
-## 🏗️ 项目结构
-
-```
-QuickMQ/
-├── spring-boot-starter-quickmq/          # Spring Boot Starter 模块
-│   ├── src/main/java/
-│   │   └── com/wei/springbootstarterquickmq/
-│   │       ├── annotation/              # 注解定义
-│   │       │   └── QuickMQListener.java
-│   │       ├── autoconfigure/           # 自动配置
-│   │       │   └── QuickMQAutoConfiguration.java
-│   │       ├── config/                  # 配置类
-│   │       │   └── QuickMQProperties.java
-│   │       ├── core/                    # 核心接口
-│   │       │   └── QuickMQTemplate.java
-│   │       ├── factory/                 # 工厂类
-│   │       │   └── QuickMQTemplateFactory.java
-│   │       ├── impl/                    # MQ 实现
-│   │       │   ├── RabbitMQTemplate.java
-│   │       │   ├── KafkaTemplate.java
-│   │       │   ├── RocketMQTemplate.java
-│   │       │   ├── ActiveMQTemplate.java
-│   │       │   └── PulsarTemplate.java
-│   │       ├── listener/                # 监听器相关
-│   │       │   ├── MessageListener.java
-│   │       │   ├── MessageProcessResult.java
-│   │       │   ├── QuickMQListenerProcessor.java
-│   │       │   └── MessageListenerRegistry.java
-│   │       ├── model/                   # 数据模型
-│   │       │   ├── Message.java
-│   │       │   └── MessageResult.java
-│   │       ├── example/                 # 使用示例
-│   │       │   └── QuickMQExample.java
-│   │       └── SpringBootStarterQuickmqApplication.java
-│   ├── src/main/resources/
-│   │   ├── META-INF/
-│   │   │   └── spring.factories        # Spring Boot 自动配置
-│   │   └── application-quickmq.yml     # 配置示例
-│   ├── pom.xml                         # Maven 配置
-│   └── README.md                       # 详细文档
-└── README.md                           # 项目总览
-```
-
-## 🚀 快速开始
-
-### 1. 克隆项目
-
-```bash
-git clone https://github.com/your-username/QuickMQ.git
-cd QuickMQ
-```
-
-### 2. 构建项目
-
-```bash
-mvn clean install
-```
-
-### 3. 运行示例
-
-```bash
-cd spring-boot-starter-quickmq
-mvn spring-boot:run
-```
-
-### 4. 查看效果
-
-应用启动后会自动演示各种消息发送和接收功能，查看控制台输出和日志了解详情。
-
-## 📖 使用文档
-
-详细的 API 文档和使用说明请查看：
-- [QuickMQ Starter 详细文档](./spring-boot-starter-quickmq/README.md)
-- [配置说明](./spring-boot-starter-quickmq/src/main/resources/application-quickmq.yml)
-- [使用示例](./spring-boot-starter-quickmq/src/main/java/com/wei/springbootstarterquickmq/example/QuickMQExample.java)
-
-## 🔧 技术栈
-
-- **Java 17+** - 基础语言
-- **Spring Boot 3.2+** - 应用框架
-- **Spring Boot Starter** - 自动配置
-- **Maven** - 构建工具
-- **Lombok** - 代码简化
-- **Jackson** - JSON 处理
-
-## 🎯 支持的 MQ
-
-| MQ 类型 | 状态 | 特性支持 |
-|---------|------|----------|
-| RabbitMQ | ✅ 完整支持 | 队列、主题、延迟、死信、优先级 |
-| Kafka | 🚧 基础支持 | 主题、分区、消费者组 |
-| RocketMQ | 🚧 基础支持 | 主题、生产者组、消费者组 |
-| ActiveMQ | 🚧 基础支持 | 队列、主题、持久化 |
-| Pulsar | 🚧 基础支持 | 主题、租户、命名空间 |
-
-## 🤝 贡献指南
-
-我们欢迎所有形式的贡献！请查看 [CONTRIBUTING.md](CONTRIBUTING.md) 了解如何参与项目开发。
-
-### 贡献方式
-
-1. **报告 Bug** - 在 [Issues](../../issues) 中报告问题
-2. **功能建议** - 在 [Discussions](../../discussions) 中讨论新功能
-3. **代码贡献** - Fork 项目并提交 Pull Request
-4. **文档改进** - 帮助完善文档和示例
-
-### 开发环境
-
-- Java 17+
-- Maven 3.6+
-- Spring Boot 3.2+
-- IDE: IntelliJ IDEA 或 Eclipse
-
-## 📄 许可证
-
-本项目采用 [Apache License 2.0](LICENSE) 许可证。
-
-## 📞 联系我们
-
-- 项目主页：https://github.com/your-username/QuickMQ
-- 问题反馈：https://github.com/your-username/QuickMQ/issues
-- 功能讨论：https://github.com/your-username/QuickMQ/discussions
-- 邮箱：your.email@example.com
-
-## 🙏 致谢
-
-感谢所有为这个项目做出贡献的开发者和用户！
-
-特别感谢：
-- Spring Boot 团队提供的优秀框架
-- 各种 MQ 项目的开源贡献者
-- 所有使用和反馈的用户
-
-## 📈 项目规划
-
-### 短期目标 (1-3个月)
-- [x] 完成基础架构设计
-- [x] 实现 RabbitMQ 完整支持
-- [x] 创建 Spring Boot Starter
-- [ ] 完善单元测试
-- [ ] 添加集成测试
-
-### 中期目标 (3-6个月)
-- [ ] 完善其他 MQ 实现
-- [ ] 添加性能监控
-- [ ] 支持消息追踪
-- [ ] 添加管理控制台
-
-### 长期目标 (6-12个月)
-- [ ] 支持云原生部署
-- [ ] 添加消息治理功能
-- [ ] 支持多语言客户端
-- [ ] 建立用户社区
+## ✨ 特性概览
+- **统一接口**：同一套 `QuickMQTemplate` 与 `@QuickMQListener`
+- **即插即用**：自动配置，零样板代码
+- **多 MQ 支持**：RabbitMQ / Kafka / RocketMQ / ActiveMQ / Pulsar
+- **企业能力**：重试、延迟、死信、优先级、批量、监控与健康检查
+- **可观测性**：兼容 Spring Boot Actuator 指标与健康检查
 
 ---
 
-**QuickMQ** - 让消息队列使用更简单！ 🚀
+## 🧩 使用方式
 
-如果这个项目对您有帮助，请给我们一个 ⭐ Star！
+### 1) 引入依赖
+```xml
+<dependency>
+	<groupId>com.wei</groupId>
+	<artifactId>spring-boot-starter-quickmq</artifactId>
+	<version>1.0.0</version>
+</dependency>
+```
+
+### 2) 发送消息（最常用）
+```java
+@Service
+public class MessageService {
+	@Autowired
+	private QuickMQTemplate quickMQTemplate;
+
+	public void send() {
+		Message message = Message.builder()
+			.payload("Hello QuickMQ!")
+			.queue("user.notification")
+			.messageType("USER_NOTIFICATION")
+			.build();
+		quickMQTemplate.send(message);
+	}
+}
+```
+
+### 3) 延迟、主题与批量
+```java
+// 延迟发送（5秒）
+quickMQTemplate.sendDelay(message, 5000);
+
+// 主题消息（带路由键）
+Message topicMessage = Message.builder()
+	.payload("用户创建事件")
+	.topic("user.events")
+	.routingKey("user.created")
+	.build();
+quickMQTemplate.sendToTopic("user.events", topicMessage);
+
+// 批量发送
+List<Message> messages = Arrays.asList(
+	Message.builder().payload("消息1").queue("batch.queue").build(),
+	Message.builder().payload("消息2").queue("batch.queue").build()
+);
+quickMQTemplate.sendBatch(messages);
+```
+
+### 4) 创建监听器（方法级）
+```java
+@Component
+public class UserMessageListener {
+	@QuickMQListener(
+		queues = "user.notification",
+		messageTypes = "USER_NOTIFICATION",
+		concurrency = 3,
+		maxRetries = 3
+	)
+	public MessageProcessResult handle(Message message) {
+		// 处理业务...
+		return MessageProcessResult.success(message.getMessageId());
+	}
+}
+```
+
+### 5) 创建监听器（类级，支持死信）
+```java
+@Component
+@QuickMQListener(
+	queues = "order.processing",
+	concurrency = 5,
+	enableDeadLetter = true,
+	deadLetterQueue = "order.dlq"
+)
+public class OrderMessageListener implements MessageListener {
+	@Override
+	public MessageProcessResult onMessage(Message message) {
+		try {
+			// 订单处理...
+			process(message);
+			return MessageProcessResult.success(message.getMessageId());
+		} catch (Exception e) {
+			return MessageProcessResult.failure(message.getMessageId(), e.getMessage());
+		}
+	}
+
+	private void process(Message message) {
+		// 订单处理逻辑
+	}
+}
+```
+
+### 6) 常用返回结果
+```java
+// 成功
+MessageProcessResult.success(message.getMessageId());
+// 失败
+MessageProcessResult.failure(message.getMessageId(), "错误原因");
+// 重试（可结合异常类型决定是否重试）
+MessageProcessResult.retry(message.getMessageId(), "暂时性错误", message.getRetryCount(), 3);
+```
+
+### 7) 注解关键参数速览
+- **queues/topics**: 指定队列或主题
+- **routingKeys**: 主题路由键（如 Kafka/RabbitMQ 主题）
+- **messageTypes**: 业务消息类型过滤
+- **group**: 消费者组（Kafka/RocketMQ 等）
+- **concurrency / maxConcurrency**: 并发与最大并发
+- **prefetchCount**: 预取（与高吞吐相关）
+- **maxRetries / retryDelay**: 最大重试次数与重试间隔
+- **enableDeadLetter / deadLetterQueue**: 死信能力
+
+---
+
+## ⚙️ 配置
+
+### 最小必需配置（保持不变）
+```yaml
+quickmq:
+  enabled: true
+  type: rabbitmq   # 支持：rabbitmq, kafka, rocketmq, activemq, pulsar
+  application-name: "my-app"
+```
+
+### 连接池与重试
+```yaml
+quickmq:
+  connection-pool:
+    min-connections: 2
+    max-connections: 10
+    connection-timeout: 30000
+    idle-timeout: 60000
+    max-lifetime: 300000
+
+  retry:
+    max-attempts: 3
+    initial-delay: 1000
+    multiplier: 2.0
+    max-delay: 60000
+    exponential-backoff: true
+    strategy: "EXPONENTIAL"
+```
+
+### 安全与监控
+```yaml
+quickmq:
+  security:
+    ssl-enabled: false
+    ssl-protocol: "TLSv1.2"
+    authentication-enabled: false
+    encryption-enabled: false
+
+  monitoring:
+    jmx-enabled: false
+    web-enabled: false
+    prometheus-enabled: false
+    grafana-enabled: false
+```
+
+### RabbitMQ 配置（常用）
+```yaml
+quickmq:
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    virtual-host: "/"
+    username: "guest"
+    password: "guest"
+    connection-timeout: 30000
+    channel-rpc-timeout: 10000
+    publisher-confirms: true
+    publisher-returns: true
+    consumer-ack: true
+    prefetch-count: 1
+    dead-letter-enabled: false
+    dead-letter-exchange: "dlx"
+    dead-letter-routing-key: "dlq"
+    delay-enabled: false
+    delay-exchange: "delay"
+    priority-enabled: false
+    max-priority: 10
+```
+
+### Kafka 配置（常用）
+```yaml
+quickmq:
+  kafka:
+    bootstrap-servers: "localhost:9092"
+    client-id: "quickmq-kafka-client"
+    group-id: "quickmq-kafka-group"
+    enable-auto-commit: false
+    auto-commit-interval: 1000
+    session-timeout: 30000
+    heartbeat-interval: 3000
+    partition-assignment-strategy: "org.apache.kafka.clients.consumer.RangeAssignor"
+    enable-idempotence: true
+    acks: "all"
+    retries: 3
+    batch-size: 16384
+    buffer-memory: 33554432
+    compression-type: "snappy"
+    enable-transactions: false
+    transaction-timeout: 60000
+```
+
+### RocketMQ 配置（常用）
+```yaml
+quickmq:
+  rocketmq:
+    name-server: "localhost:9876"
+    producer-group: "quickmq-producer-group"
+    consumer-group: "quickmq-consumer-group"
+    instance-name: "quickmq-instance"
+    vip-channel-enabled: false
+    message-trace-enabled: false
+```
+
+### ActiveMQ 配置（常用）
+```yaml
+quickmq:
+  activemq:
+    broker-url: "tcp://localhost:61616"
+    username: "admin"
+    password: "admin"
+    client-id: "quickmq-activemq-client"
+    persistent: true
+    transacted: false
+    acknowledge-mode: "AUTO_ACKNOWLEDGE"
+```
+
+### Pulsar 配置（常用）
+```yaml
+quickmq:
+  pulsar:
+    service-url: "pulsar://localhost:6650"
+    admin-url: "http://localhost:8080"
+    tenant: "public"
+    namespace: "default"
+    authentication-enabled: false
+    tls-enabled: false
+```
+
+### 日志级别（调试）
+```yaml
+logging:
+  level:
+    com.wei.springbootstarterquickmq: DEBUG
+    org.springframework.amqp: INFO
+    org.apache.kafka: INFO
+    org.apache.rocketmq: INFO
+    org.apache.activemq: INFO
+    org.apache.pulsar: INFO
+```
+
+### Actuator 健康检查与指标（可选）
+```yaml
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  endpoint:
+    health:
+      show-details: always
+```
+
+---
+
+## 🧱 核心模型与接口
+
+### Message（消息模型）
+```java
+Message message = Message.builder()
+	.payload(payloadObject)        // 业务载荷
+	.queue("queue.name")          // 或 .topic("topic.name")
+	.routingKey("user.created")   // 可选，主题路由键
+	.messageType("ORDER_CREATED") // 业务消息类型
+	.businessKey("ORDER_123")     // 幂等/去重业务键
+	.build();
+```
+
+### MessageResult（发送结果）
+```java
+MessageResult result = quickMQTemplate.send(message);
+boolean ok = result.isSuccess();
+String mid = result.getMessageId();
+String err = result.getErrorMessage();
+```
+
+### QuickMQTemplate（常用方法）
+- `send(Message)`: 发送到队列
+- `sendToTopic(String topic, Message)`: 发送主题消息
+- `sendDelay(Message, long delayMs)`: 延迟发送
+- `sendBatch(List<Message>)`: 批量发送
+
+---
+
+## 🔍 常见问题（FAQ）
+1. 连接失败：检查 MQ 服务是否启动；主机、端口、用户名、密码是否正确；网络与防火墙配置
+2. 消息发送失败：检查队列/主题是否存在、权限是否正确；查看应用日志
+3. 消费异常：检查监听器注解参数（队列/主题、分组、并发、重试）；查看异常堆栈
+4. 吞吐不足：提高并发、设置 `prefetch-count`、启用批量；必要时提升连接池配置
+5. 幂等需求：结合 `businessKey` 与外部存储做去重
+
+---
+
+## 📄 许可证
+Apache License 2.0
+
+---
+
+QuickMQ —— 让消息队列使用更简单！🚀
