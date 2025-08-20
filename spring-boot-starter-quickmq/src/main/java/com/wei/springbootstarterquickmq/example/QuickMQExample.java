@@ -2,9 +2,8 @@ package com.wei.springbootstarterquickmq.example;
 
 import com.wei.springbootstarterquickmq.annotation.QuickMQListener;
 import com.wei.springbootstarterquickmq.core.QuickMQTemplate;
-import com.wei.springbootstarterquickmq.listener.MessageListener;
 import com.wei.springbootstarterquickmq.model.Message;
-import com.wei.springbootstarterquickmq.model.MessageProcessResult;
+import com.wei.springbootstarterquickmq.listener.MessageProcessResult;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -38,7 +37,7 @@ public class QuickMQExample {
             .build();
             
         var result = quickMQTemplate.send(message);
-        log.info("简单消息发送结果：{}", result.isSuccess());
+        log.info("简单消息发送结果：{}", Boolean.TRUE.equals(result.getSuccess()));
     }
     
     /**
@@ -53,7 +52,7 @@ public class QuickMQExample {
             
         // 延迟10秒发送
         var result = quickMQTemplate.sendDelay(message, 10000);
-        log.info("延迟消息发送结果：{}", result.isSuccess());
+        log.info("延迟消息发送结果：{}", Boolean.TRUE.equals(result.getSuccess()));
     }
     
     /**
@@ -68,7 +67,7 @@ public class QuickMQExample {
             .build();
             
         var result = quickMQTemplate.sendToTopic("user.events", message);
-        log.info("主题消息发送结果：{}", result.isSuccess());
+        log.info("主题消息发送结果：{}", Boolean.TRUE.equals(result.getSuccess()));
     }
     
     /**
@@ -94,7 +93,7 @@ public class QuickMQExample {
         );
         
         var result = quickMQTemplate.sendBatch(messages);
-        log.info("批量消息发送结果：{}", result.isSuccess());
+        log.info("批量消息发送结果：{}", Boolean.TRUE.equals(result.getSuccess()));
     }
     
     /**
@@ -115,7 +114,7 @@ public class QuickMQExample {
             .build();
             
         var result = quickMQTemplate.send(message);
-        log.info("业务消息发送结果：{}，订单ID：{}", result.isSuccess(), orderId);
+        log.info("业务消息发送结果：{}，订单ID：{}", Boolean.TRUE.equals(result.getSuccess()), orderId);
     }
     
     /**
