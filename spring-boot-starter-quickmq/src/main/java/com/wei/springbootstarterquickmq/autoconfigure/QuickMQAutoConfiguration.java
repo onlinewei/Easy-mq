@@ -9,6 +9,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
@@ -23,20 +24,18 @@ import org.springframework.context.annotation.Import;
 @ConditionalOnClass(QuickMQTemplate.class)
 @ConditionalOnProperty(prefix = "quickmq", name = "enabled", havingValue = "true", matchIfMissing = true)
 @EnableConfigurationProperties(QuickMQProperties.class)
-@Import({
-    QuickMQListenerProcessor.class,
-    MessageListenerRegistry.class,
-    QuickMQTemplateFactory.class
-})
+
 public class QuickMQAutoConfiguration {
+    
+    
     
     /**
      * 创建QuickMQ模板工厂
      */
     @Bean
     @ConditionalOnMissingBean
-    public QuickMQTemplateFactory quickMQTemplateFactory(QuickMQProperties properties) {
-        return new QuickMQTemplateFactory(properties);
+    public QuickMQTemplateFactory quickMQTemplateFactory(QuickMQProperties properties, ApplicationContext applicationContext) {
+        return new QuickMQTemplateFactory(properties, applicationContext);
     }
     
     /**
