@@ -3,7 +3,6 @@ package com.wei.springbootstarterquickmq.listener;
 import com.wei.springbootstarterquickmq.annotation.QuickMQListener;
 import com.wei.springbootstarterquickmq.model.Message;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -17,7 +16,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * @since 1.0.0
  */
 @Slf4j
-@Component
 public class MessageListenerRegistry {
     
     /**

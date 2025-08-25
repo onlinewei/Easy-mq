@@ -10,7 +10,6 @@ import com.wei.springbootstarterquickmq.impl.PulsarTemplate;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
-import org.springframework.stereotype.Component;
 
 /**
  * QuickMQ模板工厂
@@ -20,7 +19,6 @@ import org.springframework.stereotype.Component;
  * @since 1.0.0
  */
 @Slf4j
-@Component
 public class QuickMQTemplateFactory {
     
     private final QuickMQProperties properties;

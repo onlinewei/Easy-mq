@@ -5,7 +5,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.core.annotation.AnnotationUtils;
-import org.springframework.stereotype.Component;
 import org.springframework.util.ReflectionUtils;
 
 import java.lang.reflect.Method;
@@ -19,7 +18,6 @@ import java.util.Arrays;
  * @since 1.0.0
  */
 @Slf4j
-@Component
 public class QuickMQListenerProcessor implements BeanPostProcessor {
     
     private final MessageListenerRegistry registry;
