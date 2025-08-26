@@ -179,4 +179,12 @@ public class MessageResult implements Serializable {
                 .sendTime(LocalDateTime.now())
                 .build();
     }
+
+    /**
+     * 空安全的成功判断
+     * @return true 表示 success == Boolean.TRUE
+     */
+    public boolean isOk() {
+        return Boolean.TRUE.equals(this.success);
+    }
 } 
