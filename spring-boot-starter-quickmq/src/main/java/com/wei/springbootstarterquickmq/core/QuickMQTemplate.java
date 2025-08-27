@@ -66,6 +66,49 @@ public interface QuickMQTemplate {
     MessageResult sendBatch(java.util.List<Message> messages);
     
     /**
+     * 便捷发送：仅传入载荷
+     */
+    default MessageResult send(Object payload) {
+        Message message = Message.builder().payload(payload).build();
+        return send(message);
+    }
+    
+    /**
+     * 便捷发送：指定队列和载荷
+     */
+    default MessageResult send(String queue, Object payload) {
+        Message message = Message.builder().queue(queue).payload(payload).build();
+        return send(message);
+    }
+    
+    /**
+     * 便捷发送主题消息：指定主题与载荷
+     */
+    default MessageResult sendToTopic(String topic, Object payload) {
+        Message message = Message.builder().topic(topic).payload(payload).build();
+        return sendToTopic(topic, message);
+    }
+    
+    /**
+     * 便捷发送延迟消息：仅传载荷与延迟
+     */
+    default MessageResult sendDelay(Object payload, long delayMillis) {
+        Message message = Message.builder().payload(payload).build();
+        return sendDelay(message, delayMillis);
+    }
+    
+    /**
+     * 便捷批量发送：将载荷列表映射为消息并发送
+     */
+    default MessageResult sendBatchPayloads(java.util.List<?> payloads, String queue) {
+        java.util.List<Message> messages = new java.util.ArrayList<>(payloads.size());
+        for (Object payload : payloads) {
+            messages.add(Message.builder().queue(queue).payload(payload).build());
+        }
+        return sendBatch(messages);
+    }
+    
+    /**
      * 获取MQ类型
      * 
      * @return MQ类型
