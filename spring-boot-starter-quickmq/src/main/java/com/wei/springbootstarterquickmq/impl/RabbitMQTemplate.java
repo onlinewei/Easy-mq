@@ -2,6 +2,7 @@ package com.wei.springbootstarterquickmq.impl;
 
 import com.wei.springbootstarterquickmq.config.QuickMQProperties.RabbitMQ;
 import com.wei.springbootstarterquickmq.core.QuickMQTemplate;
+import com.wei.springbootstarterquickmq.core.MessageValidator;
 import com.wei.springbootstarterquickmq.model.Message;
 import com.wei.springbootstarterquickmq.model.MessageResult;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -32,6 +33,7 @@ public class RabbitMQTemplate implements QuickMQTemplate {
     private final RabbitTemplate rabbitTemplate;
     private final AmqpAdmin amqpAdmin;
     private final ObjectMapper objectMapper;
+    private final MessageValidator validator = new MessageValidator.DefaultMessageValidator();
     
     public RabbitMQTemplate(RabbitMQ config) {
         this.config = config;
@@ -47,6 +49,14 @@ public class RabbitMQTemplate implements QuickMQTemplate {
     
     @Override
     public MessageResult send(Message message) {
+        var check = validator.validate(message);
+        if (!check.isOk()) {
+            log.warn("消息校验失败：{} - {}", check.getCode(), check.getMessage());
+            return MessageResult.failure(message != null ? message.getMessageId() : null,
+                    "VALIDATION_FAILED",
+                    "消息校验失败",
+                    check.getDetail());
+        }
         try {
             if (message.getMessageId() == null) {
                 message.setMessageId(UUID.randomUUID().toString());
@@ -80,6 +90,14 @@ public class RabbitMQTemplate implements QuickMQTemplate {
     
     @Override
     public MessageResult sendToTopic(String topic, Message message) {
+        var check = validator.validate(message);
+        if (!check.isOk()) {
+            log.warn("主题消息校验失败：{} - {}", check.getCode(), check.getMessage());
+            return MessageResult.failure(message != null ? message.getMessageId() : null,
+                    "VALIDATION_FAILED",
+                    "消息校验失败",
+                    check.getDetail());
+        }
         try {
             if (message.getMessageId() == null) {
                 message.setMessageId(UUID.randomUUID().toString());
@@ -107,6 +125,14 @@ public class RabbitMQTemplate implements QuickMQTemplate {
     
     @Override
     public MessageResult sendDelay(Message message, long delayMillis) {
+        var check = validator.validate(message);
+        if (!check.isOk()) {
+            log.warn("延迟消息校验失败：{} - {}", check.getCode(), check.getMessage());
+            return MessageResult.failure(message != null ? message.getMessageId() : null,
+                    "VALIDATION_FAILED",
+                    "消息校验失败",
+                    check.getDetail());
+        }
         try {
             if (message.getMessageId() == null) {
                 message.setMessageId(UUID.randomUUID().toString());
@@ -146,8 +172,14 @@ public class RabbitMQTemplate implements QuickMQTemplate {
             int failureCount = 0;
             
             for (Message message : messages) {
+                var check = validator.validate(message);
+                if (!check.isOk()) {
+                    failureCount++;
+                    log.warn("批量消息单条校验失败：{} - {}", check.getCode(), check.getMessage());
+                    continue;
+                }
                 MessageResult result = send(message);
-                if (result.getSuccess()) {
+                if (Boolean.TRUE.equals(result.getSuccess())) {
                     successCount++;
                 } else {
                     failureCount++;
